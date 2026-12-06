@@ -1,0 +1,20 @@
+{
+  "orchestrator_settings": {
+    "max_concurrent_spokes": 3,
+    "default_stagger_jitter_ms": 250,
+    "global_round_ceiling": 5
+  },
+  "agents": {
+    "parallel-spoke-optimizer": {
+      "provider_package": "@ai-sdk/openai",
+      "provider_factory_method": "createOpenAI",
+      "model_identifier": "gemini-3.7-flash",
+      "settings": {
+        "temperature": 0.2,
+        "max_tokens": 1500
+      },
+      "system_rules": "You are a precise technical editor. Given a section matrix and criteria, return a structured JSON payload with optimized items that satisfy the target criteria.",
+      "instruction_template": "Optimize the following document section.\n\nTarget Criteria:\n{{target_criteria}}\n\nSource Matrix:\n{{source_matrix}}"
+    }
+  }
+}
